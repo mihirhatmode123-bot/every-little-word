@@ -1,0 +1,21 @@
+<!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><title>Ek sawaal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#2a0d19,#050305 70%) #050305;color:#f6d3de;font-family:Georgia,serif;overflow:hidden}
+main{padding:24px;position:relative;z-index:1}
+#big{font-size:74px;animation:b 1.3s ease-in-out infinite}@keyframes b{20%{transform:scale(1.18)}}
+h1{font-weight:400;font-style:italic;font-size:clamp(24px,7vw,36px);line-height:1.45;text-shadow:0 0 18px #ff5c9288}
+button{display:block;margin:14px auto;border:1px solid #ff9ab8;border-radius:40px;padding:13px 34px;font:18px Georgia,serif;cursor:pointer;background:none;color:#f6d3de}
+#yes{background:#e8467c;color:#fff;font-size:22px;box-shadow:0 0 28px #ff5c92aa}
+.h{position:fixed;bottom:-40px;pointer-events:none;color:#ff7aa8;animation:r linear forwards}@keyframes r{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+</style></head><body>
+<main><div id="big">❤️</div><h1 id="q">Shravani,<br>kya tum hamesha mere saath rahogi?</h1>
+<div id="btns"><button id="yes">Haan, hamesha ❤️</button><button id="wait">Thoda sochne do 🙈</button></div></main>
+<script>
+const $=i=>document.getElementById(i);
+function heart(){const h=document.createElement('span');h.className='h';h.textContent=Math.random()<.8?'♥':'✨';h.style.left=Math.random()*95+'vw';h.style.fontSize=12+Math.random()*30+'px';h.style.animationDuration=3+Math.random()*4+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),7500)}
+$('wait').onclick=()=>{$('q').innerHTML='Koi jaldi nahi.<br>Main intezaar karunga ❤️';$('wait').remove()};
+$('yes').onclick=()=>{$('btns').remove();$('big').textContent='🥰';$('q').innerHTML='Mujhe aaj sabse pyaara jawab mil gaya.<br>Thank you, Shravani.<br><br>Hamesha tera, Mihir';
+ for(let i=0;i<50;i++)setTimeout(heart,i*40);setInterval(heart,180)};
+</script></body></html>
